@@ -16,8 +16,6 @@ public class SecurityUser implements UserDetails {
 		this.user = user;
 	}
 
-	// TODO 6: update the SecurityUser model
-	// Learner should implement mapping of roles to GrantedAuthority and any additional security logic
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		return Arrays.stream(user.getRoles().split(","))

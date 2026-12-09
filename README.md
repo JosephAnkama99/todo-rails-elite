@@ -14,6 +14,8 @@ A full-stack task management application built with Spring Boot. Users register,
 - **REST API** — JSON endpoints under `/api/tasks` and `/api/users` alongside the web UI
 - **Centralized error handling** — `@ControllerAdvice` global handler with meaningful error messages
 - **SLF4J logging** — request and exception logging across the service and controller layers
+- **Bean validation** — `@NotBlank`/`@Size`/`@NotNull` constraints with custom error messages on task fields
+- **Unit tests** — JUnit 5 + Mockito tests for the service, controller, and validation layers
 - **Flash-message feedback** — registration errors (duplicate username/email) surfaced in the UI
 
 ## Tech Stack
@@ -26,6 +28,16 @@ A full-stack task management application built with Spring Boot. Users register,
 | Database | MySQL 8 |
 | Build tool | Maven |
 | Logging | SLF4J / Logback |
+
+## Screenshots
+
+| Dashboard | Task List |
+|---|---|
+| ![Dashboard](docs/Dashboard.png) | ![Task List](docs/TaskList.png) |
+
+| Registration | Login |
+|---|---|
+| ![Registration](docs/registrationpage.png) | ![Login](docs/loginpage.png) |
 
 ## Getting Started
 

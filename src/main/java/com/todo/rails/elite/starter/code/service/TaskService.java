@@ -15,15 +15,10 @@ import com.todo.rails.elite.starter.code.repository.TaskRepository;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-// TODO 8: reformat code. Use your IDE's formatting tools to ensure consistent indentation and spacing.
-// TODO 9: add method comments. Add method-level comments to explain the purpose and logic of methods.
-// TODO 16: Log Exceptions. Use SLF4J to log exceptions in the service and controller layers. (DONE)
-
 @Service
 public class TaskService {
     private final TaskRepository taskRepository;
 
-    // TODO 16: Add SLF4J logger here (done)
     private static final Logger logger = LoggerFactory.getLogger(TaskService.class);
 
     @Autowired
@@ -81,14 +76,13 @@ public class TaskService {
     }
 
     public Task updateTask(@NotNull(message = "Task cannot be null") Task task) throws RuntimeException {
-        // TODO 10: use meaningful names. Rename variables and methods for clarity. Ex - taskByTitle can be refactored to existingTask.
-        Optional<Task> taskByTitle = taskRepository.findByTitle(task.getTitle());
-        if (taskByTitle.isEmpty()) {
+        Optional<Task> existingTask = taskRepository.findByTitle(task.getTitle());
+        if (existingTask.isEmpty()) {
             logger.warn("Attempted to update non-existent task '{}'", task.getTitle());
             throw new RuntimeException("Task not found");
         }
         try {
-            Task taskToUpdate = taskByTitle.get();
+            Task taskToUpdate = existingTask.get();
             taskToUpdate.setTitle(task.getTitle());
             taskToUpdate.setDescription(task.getDescription());
             taskToUpdate.setCompleted(task.isCompleted());
@@ -103,8 +97,8 @@ public class TaskService {
     }
 
     public void deleteTask(@NotNull(message = "Task cannot be null") Task task) throws RuntimeException {
-        Optional<Task> taskByTitle = taskRepository.findByTitle(task.getTitle());
-        if (taskByTitle.isEmpty()) {
+        Optional<Task> existingTask = taskRepository.findByTitle(task.getTitle());
+        if (existingTask.isEmpty()) {
             logger.warn("Attempted to delete non-existent task '{}'", task.getTitle());
             throw new RuntimeException("Task not found");
         }

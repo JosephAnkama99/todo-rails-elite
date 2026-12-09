@@ -38,10 +38,7 @@ public class UserService {
 			logger.warn("Attempted to register duplicate email '{}'", user.getEmail());
 			throw new RuntimeException("Email already exists");
 		}
-		String password = user.getPassword();
-		// TODO 7: enable password encoder in user service
-		// learner should encode the password and set it on user
-		// user.setPassword(passwordEncoder.encode(...));
+		// Encode the password before storing it
 		user.setPassword(passwordEncoder.encode(user.getPassword()));
 		user.setRoles("ROLE_USER");
 		try {

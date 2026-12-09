@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-class Errorhandlingtest {
+class ErrorHandlingTest {
 
     @Mock
     private TaskRepository taskRepository;
@@ -24,20 +24,15 @@ class Errorhandlingtest {
 
     @BeforeEach
     void setUp() {
-        // TODO: Initialize mocks
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
     void getTaskById_NotFound() {
-        // TODO: Mock repository to simulate task not found
-        // TODO: Assert that appropriate exception is thrown
         when(taskRepository.findById(1L)).thenReturn(Optional.empty());
 
         Exception exception = assertThrows(RuntimeException.class, () -> taskService.getTaskById(1L));
 
         assertEquals("Task not found", exception.getMessage());
     }
-
-    // TODO: Add more tests for other error scenarios
 }

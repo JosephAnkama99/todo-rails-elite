@@ -1,7 +1,6 @@
 package com.todo.rails.elite.starter.code.model;
 
 import jakarta.persistence.*;
-// TODO 5 Add the @Column annotation on the field and set the column name as roles and nullable as false.
 @Entity
 @Table(name = "users")
 public class User {

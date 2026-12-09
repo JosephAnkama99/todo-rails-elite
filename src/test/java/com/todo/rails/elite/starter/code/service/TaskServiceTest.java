@@ -13,7 +13,10 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-// TODO 11: write Unit Tests for Services. Use JUnit to write tests for TaskService methods like addTask(), updateTask(), and deleteTask().
+
+/**
+ * Unit tests for TaskService business logic.
+ */
 public class TaskServiceTest {
     @Mock
     private TaskRepository taskRepository;
@@ -54,7 +57,8 @@ public class TaskServiceTest {
     @Test
     void updateTask_Success() {
         Task updatedTask = new Task("Updated Task", "Updated description", true, LocalDate.now());
-        when(taskRepository.findByTitle(sampleTask.getTitle())).thenReturn(Optional.of(sampleTask));
+        // The service looks up the existing task by the incoming task's title
+        when(taskRepository.findByTitle(updatedTask.getTitle())).thenReturn(Optional.of(sampleTask));
         when(taskRepository.save(any(Task.class))).thenReturn(updatedTask);
 
         Task result = taskService.updateTask(updatedTask);
